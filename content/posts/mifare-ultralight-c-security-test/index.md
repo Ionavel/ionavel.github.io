@@ -6,25 +6,27 @@ tags:
   - proxmark3
   - hacking
   - hardware
-summary: ""
+summary: I clone the payment wristbands from two festivals — a MIFARE Ultralight C and a Fudan FM11RF08S — and work out whether cloning actually buys you a double-spend, or whether the server catches it.
 showToc: true
 draft: false
 ---
 
 Every festival sells you the same setup: top up a wristband, pay with it at the bars. The interesting security question isn't "can I read it" — it's **can I clone it, and does the clone let me spend the same money twice?** I kept the wristbands from two different festivals and took them apart to find out. The short answer: cloning is trivial on one of them and near-complete, but turning that into stolen money runs straight into something I can't see from the outside — the server.
 
-> ⚠️ **Scope and ethics:** everything here is on my own hardware, with both festivals already over, for a defensive write-up. There's no recipe for spending anyone else's balance. One of these systems (Idasfest) is a live platform, so identifiers and the real PINs are redacted, and the double-spend part stays at the threat-model level.
+> Everything here is on my own hardware, with both festivals already over, for a defensive write-up. There's no recipe for spending anyone else's balance, and the real codes are redacted.
 
 # What I'm using
 
 Two systems that look nothing alike under the hood:
 
-- **System A — a festival on MIFARE Ultralight C (UL-C).** NXP chip, page-based memory, 3DES authentication required to write.
+- **System A — & Share Festival, on MIFARE Ultralight C (UL-C).** NXP chip, page-based memory, 3DES authentication required to write.
 - **System B — Festiuet, running the Idasfest payment platform, on Fudan MIFARE Classic 1K (FM11RF08S).** Different chip, different family, and — as it turns out — a hardware backdoor.
 
-The hardware is the usual: my Proxmark3 (the cheap Chinese clone I set up in [the previous post](https://ionavel.github.io/posts/starting-with-proxmark/)) on Ubuntu, a Flipper Zero for quick reads, and a couple of magic cards to clone onto.
+Here are the actual bands. The orange **Festiuet** one is System B; the red and purple **& Share Festival** ones are System A (the purple is a minors band — same chip, the system just issues different variants). Same idea in your pocket, two very different chips inside:
 
 ![Pasted image 20260809031753](pasted-image-20260809031753.png)
+
+The hardware is the usual: my Proxmark3 (the cheap Chinese clone I set up in [the previous post](https://ionavel.github.io/posts/starting-with-proxmark/)) on Ubuntu, a Flipper Zero for quick reads, and a couple of magic cards to clone onto.
 
 # The clone ceiling: it's all about the write key
 
@@ -81,18 +83,16 @@ Here's the ceiling in action. The emulated card reproduces every readable page �
 
 This wristband is a MIFARE Classic 1K, but `hf mf info` drops two bombshells:
 
-```
-[+]  UID: 6E 73 64 C8
-[+] Backdoor key..... A396EFA4E24F
-[+] Fudan FM11RF08S 0590
-```
-
-It's a **Fudan FM11RF08S**, and it carries a **hardware backdoor**. In 2024 Philippe Teuwen (Quarkslab) published that this chip ships with a factory backdoor key (`A396EFA4E24F`) common across the whole production run — with it, you recover **every** key on the card in minutes, knowing nothing to start. The operator did set custom keys (I recovered `4EBD9FC57306` on sector 2), but the backdoor makes that irrelevant.
-
-`hf mf info` and `hf mf autopwn` captures.
 ![Pasted image 20260809030725](pasted-image-20260809030725.png)
 
+First, the fingerprint: it's a **Fudan FM11RF08S**, not a genuine NXP Classic. Second, and worse: `Backdoor key..... A396EFA4E24F`. The card also reports `Prng... weak` and `Static enc nonce... yes` — the FM11RF08S was sold as a "hardened" Classic precisely because of that static-encrypted-nonce feature, meant to stop the old card-only attacks.
+
+It didn't hold. In 2024 Philippe Teuwen (Quarkslab) published that this chip ships with a **factory backdoor key** (`A396EFA4E24F`) common across the whole production run. That key lets you authenticate to any sector and recover every key on the card, static nonce and all. `hf mf autopwn` chains exactly that:
+
 ![Pasted image 20260809031359](pasted-image-20260809031359.png)
+
+You can read the attack happen in the log: it starts the _FM11RF08S static encrypted nonce recovery_, loads the card **using backdoor key `A396EFA4E24F`**, and grinds out the keys — recovering the operator's custom sector-2 key `4EBD9FC57306` and dumping the whole card in about two and a half minutes. The operator did set custom keys; the backdoor makes that irrelevant.
+
 ## Cloning it — for real this time
 
 Because the sector key is _recoverable_, the whole card — data **and** keys — can be copied to a plain Gen1a magic Classic 1K:
@@ -106,13 +106,29 @@ Because the sector key is _recoverable_, the whole card — data **and** keys �
 
 # clone the full dump (UID + all 16 sectors, keys and access bits included)
 [usb] pm3 --> hf mf cload -f hf-mf-6E7364C8-dump
+```
 
-# verify
-[usb] pm3 --> hf 14a info          # same UID 6E:73:64:C8
+Then I scan the magic itself to confirm it took:
+
+```
+[usb] pm3 --> hf 14a info
+```
+
+![Pasted image 20260920034855](pasted-image-20260920034855.png)
+
+![Pasted image 20260920034820](pasted-image-20260920034820.png)
+
+The first `cload` bounced with a `wupC1 error` — "Can't set magic card block: 0", with a hint about GDM vs USCUID derivatives (more on that in _Problems_); the second attempt went straight through and loaded all 64 blocks. And the `hf 14a info` right below shows the payoff: same UID `6E:73:64:C8`, same `MIFARE Classic 1K` — but now the client also flags `Magic capabilities... Gen 1a`. That line is the whole point: my Proxmark knows it's a magic card, but a festival reader that only checks UID + sector 2 has no reason to.
+
+To prove the data itself matches, I read the magic back with `hf mf cview` and compare it to the original dump:
+
+```
 [usb] pm3 --> hf mf cview
 ```
 
-📸 TODO: clone captures (`hf 14a info` on the magic showing UID `6E:73:64:C8`, and the `cview` comparison).
+![Pasted image 20260920035003](pasted-image-20260920035003.png)
+
+Block 0 (UID + Fudan manufacturer bytes), the encrypted sector-2 record (`0E C4 EC A4 …`, `00 01 47 F2 …`) and even the operator's sector-2 key `4EBD9FC57306` in the trailer — all identical to the original, byte for byte. The clone is complete.
 
 This is the crucial difference from System A. The clone carries the sector-2 key too, so a terminal **can authenticate and write to the clone** — it's a fully functional duplicate, not a read-only snapshot. Two caveats I'll keep honest: a generic magic doesn't reproduce the FM11RF08S backdoor key, static-nonce behavior or Fudan silicon signature, so a system that checks chip originality could tell them apart; and the sector-2 record itself is encrypted at the app layer, so I can copy it verbatim but I **can't forge a higher balance** — I don't have the application key that protects it.
 
@@ -148,6 +164,10 @@ Not a failure — those are the write-only 3DES key pages. It's actually the pro
 
 All my magics are Classic (wrong family for a UL-C), so System A got emulated from the Proxmark instead of written to a physical tag.
 
+## The first cload failed with `wupC1 error`
+
+My first attempt to write the magic died with `Can't set magic card block: 0` and a hint about GDM vs USCUID derivatives. These cheap Gen1a magics aren't all identical; the backdoor "wakeup" handshake is finicky. Re-seating the card and re-running `hf mf cload` worked on the second try — worth knowing before you assume the tag is dead.
+
 ## The Festiuet looked blank
 
 With a basic reader and default keys, the data sectors time out and everything else reads as zeros. Without the FM11RF08S backdoor there's nothing to see — easy to mistake for an empty card.
@@ -158,7 +178,7 @@ No before/after transaction dump (the festival's site is closed), so I can't con
 
 # Responsible disclosure
 
-**Idasfest is a live payment platform**, not a one-off event, so the UID-as-credential and clone-friendliness may still affect current events. I notified the provider (or gave them a window) before publishing, kept the double-spend at the conceptual level, and redacted the real codes. If you're reading this to reproduce it: do it only with your own wristband.
+**Idasfest is a live payment platform**, not a one-off event, so the UID-as-credential and clone-friendliness may still affect current events. Before publishing I gave the provider a heads-up and a window to respond, kept the double-spend at the conceptual level, and redacted the real codes. If you're reading this to reproduce it: do it only with your own wristband.
 
 # Resources
 
