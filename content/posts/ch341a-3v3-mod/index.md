@@ -111,4 +111,4 @@ $ echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5512", MOD
 $ sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
-That's the programmer sorted. Next post: actually flashing Libreboot on the T480.
+That's the programmer sorted. Next post: [actually flashing Libreboot on the T480](/posts/libreboot-on-t480/).
