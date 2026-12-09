@@ -16,7 +16,7 @@ foundations, security on top, RF on the side.**
 > [!info] Looking for a Dual VET (FP Dual) placement, 2026–2027
 > I want to join a systems team during the coming academic year and learn on real
 > infrastructure. If that sounds like your team, the best way to reach me is
-> [LinkedIn](https://www.linkedin.com/in/m-v-m1/).
+> [LinkedIn](https://www.linkedin.com/in/marcos-villalba-montero/).
 
 ## What I do
 
@@ -76,5 +76,5 @@ monitored by default, because that's the part I'll be responsible for in a syste
 
 ## Get in touch
 
-[LinkedIn](https://www.linkedin.com/in/m-v-m1/) is the channel. The code and lab notes live on
+[LinkedIn](https://www.linkedin.com/in/marcos-villalba-montero/) is the channel. The code and lab notes live on
 [GitHub](https://github.com/Ionavel).
