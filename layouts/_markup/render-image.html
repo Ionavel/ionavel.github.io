@@ -1,0 +1,25 @@
+{{- /* layouts/_markup/render-image.html
+     Converts PNG/JPEG page-bundle images to WebP at build time,
+     caps width at 1600px, adds lazy loading and width/height. */ -}}
+{{- $src := .Destination -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- if in (slice "png" "jpeg") .MediaType.SubType -}}
+    {{- $hint := "photo" -}}
+    {{- if eq .MediaType.SubType "png" }}{{ $hint = "text" }}{{ end -}}
+    {{- /* Phone photos: apply the EXIF rotation before re-encoding,
+         otherwise they come out sideways or upside down. */ -}}
+    {{- $img := . -}}
+    {{- if eq .MediaType.SubType "jpeg" }}{{ $img = .Filter images.AutoOrient }}{{ end -}}
+    {{- if gt $img.Width 1600 -}}
+      {{- $img = $img.Resize (printf "1600x webp q85 %s" $hint) -}}
+    {{- else -}}
+      {{- $img = $img.Process (printf "webp q85 %s" $hint) -}}
+    {{- end -}}
+    <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}"
+         alt="{{ $.PlainText }}" loading="lazy" decoding="async" style="height:auto">
+  {{- else -}}
+    <img src="{{ .RelPermalink }}" alt="{{ $.PlainText }}" loading="lazy">
+  {{- end -}}
+{{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}
