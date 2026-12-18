@@ -7,7 +7,7 @@ tags:
   - ch341a
   - soldering
   - libreboot
-summary: The CH341A programmer drives its SPI lines at 5 V even in '3.3 V Here's how I measured it and fixed it.
+summary: "The CH341A programmer drives its SPI lines at 5 V even in its 3.3 V mode. Here's how I measured it and fixed it."
 showToc: true
 draft: false
 ---

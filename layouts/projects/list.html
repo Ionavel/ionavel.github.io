@@ -1,0 +1,36 @@
+{{- /* Listado de /projects/: una ficha por proyecto, ordenadas por "weight".
+       Frontmatter que usa cada proyecto:
+         status: "In development"          (etiqueta de estado, opcional)
+         links:                            (botones, opcional)
+           - { name: "Website", url: "https://…" }                              */ -}}
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . | markdownify }}</div>{{ end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content">{{ . }}</div>
+{{- end }}
+
+<div class="project-grid">
+  {{- range .RegularPages.ByWeight }}
+  <article class="post-entry project-card">
+    {{- with .Params.status }}<span class="project-status">{{ . }}</span>{{ end }}
+    <header class="entry-header"><h2>{{ .Title }}</h2></header>
+    <div class="entry-content"><p>{{ .Summary | plainify | htmlUnescape }}</p></div>
+    {{- with .GetTerms "tags" }}
+    <div class="entry-tags">
+      {{- range first 4 . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+    </div>
+    {{- end }}
+    {{- with .Params.links }}
+    <div class="project-links">
+      {{- range . }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }} →</a>{{ end -}}
+    </div>
+    {{- end }}
+    <a class="entry-link" aria-label="project {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</div>
+{{- end }}

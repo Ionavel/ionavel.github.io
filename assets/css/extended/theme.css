@@ -1,0 +1,429 @@
+/* =============================================================================
+   Identidad visual de Ionavel sobre PaperMod (el tema es submódulo: no se toca).
+   PaperMod concatena solo todo lo que haya en assets/css/extended/.
+   Para cambiar el color de acento basta con tocar --accent (claro y oscuro).
+   ========================================================================== */
+
+/* --- Fuentes alojadas en el propio sitio (static/fonts) --- */
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("/fonts/space-grotesk.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/inter.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+}
+
+/* --- Paleta --- */
+:root {
+    --radius: 10px;
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+    /* modo claro */
+    --theme: #f7f7f5;
+    --entry: #ffffff;
+    --primary: #14161a;
+    --secondary: #646a75;
+    --tertiary: #d9dbe0;
+    --content: #262a31;
+    --code-block-bg: #0d1016;
+    --code-bg: #ecedf0;
+    --border: #e3e4e8;
+    --accent: #d92626;
+    --accent-soft: rgba(217, 38, 38, 0.09);
+    --on-accent: #ffffff;
+}
+
+:root[data-theme="dark"] {
+    --theme: #0a0c10;
+    --entry: #10131a;
+    --primary: #f1f3f6;
+    --secondary: #8b93a1;
+    --tertiary: #2a303b;
+    --content: #c5cbd6;
+    --code-block-bg: #07090c;
+    --code-bg: #171b23;
+    --border: #1d222c;
+    --accent: #ff3b3b;
+    --accent-soft: rgba(255, 59, 59, 0.12);
+    --on-accent: #0a0c10;
+}
+
+.list,
+[data-theme="dark"] .list {
+    background: var(--theme);
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* --- Tipografía base --- */
+body {
+    font-family: var(--font-body);
+}
+h1, h2, h3, h4, h5, h6,
+.logo a,
+#menu a {
+    font-family: var(--font-display);
+}
+code, pre, kbd,
+.post-meta,
+.entry-footer,
+.entry-tags,
+.breadcrumbs,
+.kicker,
+.section-label,
+.post-tags a,
+.terms-tags a,
+.archive-meta {
+    font-family: var(--font-mono);
+}
+
+/* --- Cabecera --- */
+.logo a {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.logo a img {
+    border-radius: 50%;
+    margin-inline-end: 10px;
+}
+#menu a {
+    font-size: 15px;
+    color: var(--secondary);
+    transition: color 0.15s ease;
+}
+#menu a:hover,
+#menu .active {
+    color: var(--accent);
+    border-bottom: 0;
+}
+
+/* --- Hero de la home --- */
+.kicker,
+.section-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+.kicker::before {
+    content: "";
+    width: 34px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+.section-label {
+    margin: 0 0 14px;
+    color: var(--secondary);
+}
+.home-info.first-entry {
+    min-height: 0;
+    margin: 48px 0 28px;
+}
+.home-info .entry-header {
+    display: block;
+    overflow: visible;
+}
+.home-info .entry-header h1 {
+    font-size: clamp(34px, 7.4vw, 54px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.home-info .entry-header h1 em {
+    font-style: normal;
+    color: var(--accent);
+}
+.home-info .entry-content {
+    max-width: 560px;
+    margin: 22px 0 6px;
+    font-size: 17px;
+    color: var(--secondary);
+}
+.social-icons a {
+    color: var(--secondary);
+    transition: color 0.15s ease;
+}
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+.home-banner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0 0 36px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    font-size: 14px;
+    color: var(--content);
+    transition: border-color 0.15s ease;
+}
+.home-banner:hover {
+    border-color: var(--accent);
+}
+.home-banner-label {
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.home-banner-text strong {
+    color: var(--primary);
+}
+.home-banner-link {
+    margin-inline-start: auto;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* --- Tarjetas de los listados --- */
+.post-entry {
+    margin-bottom: 14px;
+    padding: 20px 24px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.post-entry:hover,
+.post-entry:focus-within {
+    border-color: var(--accent);
+}
+.entry-header h2 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.entry-footer {
+    font-size: 12px;
+}
+.entry-tags {
+    position: relative;   /* por encima del enlace que cubre toda la tarjeta */
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    pointer-events: none;
+}
+.entry-tags a {
+    pointer-events: auto;
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.entry-tags a:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* --- Proyectos --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+}
+.project-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+}
+.project-card .entry-content {
+    -webkit-line-clamp: 4;
+    flex-grow: 1;
+}
+.project-status {
+    align-self: flex-start;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secondary);
+}
+.project-status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.project-links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 14px;
+    font-size: 14px;
+    pointer-events: none;
+}
+.project-links a {
+    pointer-events: auto;
+    color: var(--accent);
+}
+.project-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* --- Página de post --- */
+.page-header h1,
+.post-title {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.post-title {
+    font-size: clamp(32px, 6vw, 42px);
+    line-height: 1.12;
+}
+.post-meta {
+    font-size: 13px;
+}
+.post-content h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+.post-content h3 {
+    font-size: 21px;
+    font-weight: 600;
+}
+.post-content a {
+    color: var(--accent);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 3px;
+}
+.post-content a:hover {
+    text-decoration-color: var(--accent);
+}
+.post-content a.anchor {
+    text-decoration: none;
+}
+.post-content img {
+    border: 1px solid var(--border);
+}
+mark {
+    padding: 0 3px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: inherit;
+}
+.toc {
+    background: var(--entry);
+}
+.toc a:hover {
+    color: var(--accent);
+    box-shadow: none;
+}
+
+/* Código: mismo fondo y borde para bloques con y sin lenguaje declarado */
+.post-content code {
+    font-size: 0.82em;
+}
+.post-content pre,
+.post-content pre code,
+.post-content .highlight,
+.post-content .highlight pre,
+.post-content .chroma {
+    background: var(--code-block-bg) !important;
+}
+.post-content .highlight,
+.post-content > pre {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+:root:not([data-theme="dark"]) .post-content .highlight,
+:root:not([data-theme="dark"]) .post-content > pre {
+    border-color: transparent;
+}
+
+/* Tags (pie de post y página /tags/) */
+.post-tags a,
+.terms-tags a {
+    font-size: 13px;
+    border-color: var(--border);
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+.post-tags a:hover,
+.terms-tags a:hover {
+    background: var(--entry);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Navegación anterior/siguiente, paginación, botón de subir */
+.paginav a:hover {
+    background: var(--entry);
+    color: var(--accent);
+}
+.pagination a {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.top-link:hover {
+    color: var(--accent);
+}
+
+/* --- Pie --- */
+.footer {
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+.footer a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+@media (max-width: 480px) {
+    .logo a {
+        letter-spacing: 0.06em;
+    }
+    .logo a img {
+        display: none;
+    }
+    #menu a {
+        font-size: 14px;
+    }
+    .home-info.first-entry {
+        margin-top: 28px;
+    }
+    .home-banner-link {
+        margin-inline-start: 0;
+    }
+}

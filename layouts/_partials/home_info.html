@@ -1,38 +1,29 @@
+{{- /* Hero de la home: etiqueta, titular en dos líneas (la segunda en el color de
+       acento), bio, iconos y franja destacada. Todo sale de hugo.toml
+       ([params.homeInfoParams] y [params.homeBanner]). */ -}}
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info">
-    <div class="home-hero">
-        {{- with site.Params.homeInfoParams.imageUrl }}
-        <img class="home-hero-img" src="{{ . }}" alt="{{ site.Params.homeInfoParams.imageTitle | default site.Title }}"
-             width="150" height="150" loading="eager">
-        {{- end }}
-        <header class="entry-header">
-            <h1>{{ .Title | markdownify }}</h1>
-        </header>
-    </div>
+    <header class="entry-header">
+        {{- with .Kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+        <h1>{{ .Title }}{{ with .TitleAccent }}<br><em>{{ . }}</em>{{ end }}</h1>
+    </header>
     <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
+        {{ .Content | $.Page.RenderString (dict "display" "block") }}
     </div>
     <footer class="entry-footer">
-        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        {{ partial "social_icons.html" (dict "align" .AlignSocialIconsTo) }}
     </footer>
 </article>
-{{- end -}}
+{{- end }}
 
-<style>
-.home-hero {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
-}
-.home-hero-img {
-    border-radius: 50%;
-    flex-shrink: 0;
-    object-fit: cover;
-}
-.home-hero .entry-header h1 {
-    margin: 0;
-}
-</style>
+{{- with site.Params.homeBanner }}
+<a class="home-banner" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>
+    <span class="home-banner-label">{{ .label }}</span>
+    <span class="home-banner-text"><strong>{{ .name }}</strong> — {{ .text }}</span>
+    <span class="home-banner-link">{{ .linkText | default "More" }} →</span>
+</a>
+{{- end }}
+
+{{- with site.Params.homeInfoParams.ListTitle }}
+<p class="section-label">{{ . }}</p>
+{{- end -}}

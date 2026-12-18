@@ -1,22 +1,20 @@
 ---
 title: "About"
 url: "/about/"
-summary: "Sysadmin in training, security-minded, radio-curious. Who I am and what I'm looking for."
+summary: "Systems and network technician working towards offensive security: hardware hacking, wireless, SDR. Building IonTap."
 ShowReadingTime: false
 ShowShareButtons: false
 showToc: false
 ---
 
-I'm **Marcos Villalba Montero**, **Ionavel** online: a systems administration student in the
-Barcelona area, heading into cybersecurity from the infrastructure side. I like knowing how the
-whole stack actually works, from the domain controller to the VLAN it sits on, the packet on the
-wire and, increasingly, the radio waves around it. That's the angle of this site: **sysadmin
-foundations, security on top, RF on the side.**
+I'm **Marcos Villalba Montero**, **Ionavel** online: a systems and network technician in the
+Barcelona area, working towards **offensive security**. I like knowing how the whole stack
+actually works, from the domain controller to the VLAN it sits on, the packet on the wire, the
+firmware in the flash chip and the radio waves around it. That's the angle of this site:
+**offensive security with my hands on the hardware**, written up so anyone can reproduce it.
 
-> [!info] Looking for a Dual VET (FP Dual) placement, 2026–2027
-> I want to join a systems team during the coming academic year and learn on real
-> infrastructure. If that sounds like your team, the best way to reach me is
-> [LinkedIn](https://www.linkedin.com/in/marcos-villalba-montero/).
+I'm also building [**IonTap**](/projects/iontap/), a pocket-sized device for authorized network
+audits.
 
 ## What I do
 
@@ -25,7 +23,7 @@ Informáticos en Red), after finishing **SMX** (Sistemas Microinformáticos y Re
 a solid systems and networking base, and I'm steering it towards **offensive and defensive
 security**.
 
-I've already worked with real users and real consequences:
+I currently work as a **systems and network technician intern**, and before that:
 
 - **Windows support and administration** in an education environment with **1,000+ users**:
   Active Directory, imaging and deployment, ticketing.
@@ -55,9 +53,11 @@ applying them anywhere that matters.
 - **Automated Wi-Fi auditing:** a Bash tool of my own on top of Airgeddon: handshake capture
   and captive portals with real-time validation.
 - **Off-grid LoRa mesh** with **Meshtastic**, for long-range comms with no infrastructure.
-- **Writeups:** [Proxmark3 firmware on Linux](/posts/starting-with-proxmark/) and
-  [OverTheWire Bandit, levels 0–33](/posts/bandit-overthewire-writeup/). More under the
-  [writeup tag](/tags/writeup/).
+- **Research on this blog:** [WPS RCE on a Movistar router](/posts/wps-rce-on-movistar-router/),
+  [Libreboot on a ThinkPad T480](/posts/libreboot-on-t480/),
+  [cloning festival payment wristbands](/posts/mifare-ultralight-c-security-test/) and
+  [a proper 3.3 V mod for the CH341A](/posts/ch341a-3v3-mod/).
+- **Building:** [IonTap](/projects/iontap/). Everything else is under [Projects](/projects/).
 
 ## Where I'm heading
 
